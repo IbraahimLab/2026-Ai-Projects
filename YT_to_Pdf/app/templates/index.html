@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube to Learning PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+</head>
+<body>
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+
+  <main class="layout">
+    <section class="hero">
+      <p class="eyebrow">YouTube to PDF</p>
+      <h1>Turn Any Video Into A Clean Learning Guide</h1>
+      <p class="hero-text">
+        Paste a YouTube URL. Get a structured PDF with simple explanations, topic breakdowns, and visual diagrams.
+      </p>
+      <div class="feature-grid">
+        <article>
+          <h3>Layered Explain</h3>
+          <p>Simple view, steps, examples, analogy, and technical basics.</p>
+        </article>
+        <article>
+          <h3>Level-Based Text</h3>
+          <p>Default is Level 0 for beginner reading and short sentences.</p>
+        </article>
+        <article>
+          <h3>Visual Support</h3>
+          <p>Flow charts, timelines, and comparisons when relevant.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Create PDF</h2>
+      <form id="generate-form" action="/generate" method="post">
+        <label for="youtube_url">YouTube URL</label>
+        <input id="youtube_url" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." required />
+
+        <div class="field-row">
+          <div>
+            <label for="summary_length">Summary Length</label>
+            <select id="summary_length" name="summary_length">
+              <option value="short">Short</option>
+              <option value="medium" selected>Medium</option>
+              <option value="deep">Deep</option>
+            </select>
+          </div>
+          <div>
+            <label for="reading_level">Reading Level</label>
+            <select id="reading_level" name="reading_level">
+              <option value="level_0" selected>Level 0 (Beginner)</option>
+              <option value="level_1">Level 1 (Easy)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="explanation_emphasis">Explanation Emphasis</label>
+        <select id="explanation_emphasis" name="explanation_emphasis">
+          <option value="balanced" selected>Balanced</option>
+          <option value="simple_first">Simple First</option>
+          <option value="step_by_step">Step-by-Step</option>
+          <option value="real_life_examples">Real-Life Examples</option>
+          <option value="technical_simplified">Technical Simplified</option>
+        </select>
+
+        <button id="submit-btn" type="submit">Generate and Download PDF</button>
+      </form>
+
+      <section id="status-card" class="status hidden" aria-live="polite">
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="status-text">Starting...</p>
+      </section>
+
+      <section id="error-card" class="error hidden" aria-live="polite">
+        <p id="error-text"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', path='app.js') }}"></script>
+</body>
+</html>

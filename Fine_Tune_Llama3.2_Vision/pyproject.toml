@@ -1,0 +1,10 @@
+[project]
+name = "fine-tune-llama3-2-vision"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.2.1",
+    "unsloth>=2026.1.4",
+]
